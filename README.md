@@ -10,9 +10,15 @@
 
 # DyNote
 
-把抖音视频变成可复用的数据资产，再按你的问题生成学习笔记。
+**抖音视频转 Markdown 笔记。** 给 DyNote 一条分享链接，它会先保存可获得的字幕、转写、评论和元数据，再根据你的问题生成学习笔记。已有转写时，可以从原目录继续分析。
 
-DyNote 是一个面向 Codex 这类 Agent 的抖音学习工具。你给它抖音分享文案、视频链接、账号主页、话题关键词或评论分析任务，它会先保存字幕、转写、评论、元数据等原始资产，再从这些资产里按你的目标整理成可追溯的 Markdown 笔记。
+**Turn a Douyin video into Markdown notes.** DyNote uses available subtitles or speech transcription and keeps comments separate from the speaker's words. Reuse an existing transcript to answer new questions without processing the video again.
+
+> 从视频里提取操作步骤，每一步标注时间。评论中补充的做法另列，不要当作作者原话。
+
+> Extract the tutorial steps with timestamps. Separate viewer suggestions from the speaker's instructions and mark anything the transcript cannot verify.
+
+[Skill instructions](SKILL.md) · [输出文件](#输出内容)
 
 它适合这些场景：
 
