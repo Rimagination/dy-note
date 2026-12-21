@@ -164,3 +164,22 @@ See `references/douyin-video-text-notes.md` for implementation details, evidence
 [Bili Note](https://github.com/Rimagination/bili-note) inspired the archive and writing budget. Thanks to [LINUX DO](https://linux.do/) for feedback. [Douyin](https://www.douyin.com/) provides the source content and [Doubao](https://www.doubao.com/) can supply a fallback brief. Optional tools include [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-0.6B), [FFmpeg](https://ffmpeg.org/), [OpenAI Whisper](https://github.com/openai/whisper) and [faster-whisper](https://github.com/SYSTRAN/faster-whisper).
 
 MIT License. See `LICENSE`.
+
+## About the author
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp"><img src="https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp" width="800" alt="Contact card for 川柏同学 with GitHub handle Rimagination and a WeChat QR code. Open the full-size image."></a>
+</p>
+
+## Star History
+
+<p align="center">
+  <a href="https://www.star-history.com/?repos=Rimagination%2Fdy-note&amp;type=date&amp;legend=top-left">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Rimagination%2Fdy-note&amp;type=date&amp;legend=top-left&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Rimagination%2Fdy-note&amp;type=date&amp;legend=top-left&amp;theme=light" width="720" alt="GitHub star history for Rimagination/dy-note">
+    </picture>
+  </a>
+</p>
+
+[Open the interactive Star History chart](https://www.star-history.com/?repos=Rimagination%2Fdy-note&type=date&legend=top-left)
