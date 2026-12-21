@@ -8,6 +8,8 @@
   <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-FF6699?style=for-the-badge">
 </p>
 
+<div align="center">
+
 # DyNote
 
 **简体中文** · [English](./README.en.md)
@@ -15,6 +17,8 @@
 **抖音视频转 Markdown 笔记。** 给 DyNote 一条分享链接，它会先保存可获得的字幕、转写、评论和元数据，再根据你的问题生成学习笔记。已有转写时，可以从原目录继续分析。
 
 [快速使用](#快速使用) · [默认路线](#默认路线) · [输出内容](#输出内容) · [技能说明](SKILL.md)
+
+</div>
 
 > 从视频里提取操作步骤，每一步标注时间。评论中补充的做法另列，不要当作作者原话。
 

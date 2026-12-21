@@ -8,6 +8,8 @@
   <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-FF6699?style=for-the-badge">
 </p>
 
+<div align="center">
+
 # DyNote
 
 [简体中文](./README.md) · **English**
@@ -15,6 +17,8 @@
 **Turn Douyin videos into Markdown study notes.** DyNote saves available subtitles, speech transcripts, comments and metadata. Reuse this archive to answer new questions without transcribing the video again.
 
 [Quick start](#quick-start) · [Choose a workflow](#choose-a-workflow) · [Outputs](#outputs) · [Skill instructions](SKILL.md)
+
+</div>
 
 > Extract the tutorial steps with timestamps. Separate viewer suggestions from the speaker's instructions and flag anything the transcript cannot verify.
 
