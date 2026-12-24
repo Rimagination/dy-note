@@ -24,11 +24,15 @@
   main { max-width: 680px; margin: 0 auto; padding: 36px 18px 80px; }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
   .brand img { height: 54px; width: auto; display: block; mix-blend-mode: multiply; }
-  .gh {
+  .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav a {
     font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap;
-    border: 1px solid var(--line); background: #fff; padding: 6px 11px; border-radius: 999px;
+    padding: 6px 11px; border-radius: 999px; border: 1px solid transparent;
   }
-  .gh:hover { color: var(--ink); border-color: #c9ccd6; }
+  .nav a:hover { color: var(--ink); background: #fff; border-color: var(--line); }
+  .nav a.active { color: var(--ink); background: #fff; border-color: var(--line); font-weight: 600; }
+  .nav a.gh { border-color: var(--line); background: #fff; }
+  .nav a.gh:hover { border-color: #c9ccd6; }
   h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: .2px; }
   .sub { color: var(--muted); margin: 0 0 10px; font-size: 14px; }
   .svc { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); margin: 0 0 18px; }
@@ -101,6 +105,8 @@
   footer a { color: #9a9dab; }
   @media (max-width: 480px) {
     .brand img { height: 44px; }
+    .top { flex-wrap: wrap; }
+    .nav { justify-content: flex-start; }
   }
 </style>
 </head>
@@ -108,7 +114,11 @@
 <main>
   <header class="top">
     <div class="brand"><img src="assets/dy-note-logo-douyin.webp" alt="DyNote"></div>
-    <a class="gh" href="https://github.com/Rimagination/dy-note" target="_blank" rel="noopener">GitHub ↗</a>
+    <nav class="nav">
+      <a class="active" href="index.html">视频下载</a>
+      <a href="skill.html">Skill 指南</a>
+      <a class="gh" href="https://github.com/Rimagination/dy-note" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
   </header>
 
   <h1>抖音无水印下载</h1>
@@ -119,7 +129,8 @@
     <strong>没连上本地解析服务。</strong>
     解析和下载需要本机后台服务：Windows 上解压后双击 <code>start.bat</code> 即可启动。
     首次使用可<a href="dy-note-dl-windows.zip" download>下载本地助手（Windows）</a>；
-    如果本页是从 GitHub Pages 打开的，浏览器询问“允许访问本地网络”时请点允许，
+    如果本页是从 GitHub Pages 打开的，浏览器询问“允许访问本地网络”时请点允许
+    （若之前拒绝过，点地址栏左侧的图标改为允许后刷新本页），
     也可以启动后直接打开 <a href="http://localhost:8787">http://localhost:8787</a>。
   </section>
 

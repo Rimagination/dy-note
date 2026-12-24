@@ -401,8 +401,8 @@ async function handleFile(req, res, token) {
   }
 }
 
-async function serveIndex(res) {
-  const html = await readFile(path.join(__dirname, 'index.html'));
+async function serveHtml(res, name) {
+  const html = await readFile(path.join(__dirname, name));
   res.writeHead(200, {
     'content-type': 'text/html; charset=utf-8',
     'content-length': html.length,
@@ -457,7 +457,11 @@ const server = http.createServer(async (req, res) => {
     }
     const u = new URL(req.url, 'http://localhost');
     if (req.method === 'GET' && (u.pathname === '/' || u.pathname === '/index.html')) {
-      await serveIndex(res);
+      await serveHtml(res, 'index.html');
+      return;
+    }
+    if (req.method === 'GET' && u.pathname === '/skill.html') {
+      await serveHtml(res, 'skill.html');
       return;
     }
     if (req.method === 'GET' && u.pathname === '/api/ping') {

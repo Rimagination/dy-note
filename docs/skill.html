@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DyNote · Skill 使用指南</title>
+<meta name="description" content="DyNote 是一个给 Codex 等 Agent 用的抖音视频笔记 Skill：先保存字幕、转写、评论和元数据，再生成可追溯的 Markdown 学习笔记。">
+<style>
+  :root {
+    --red: #fe2c55;
+    --ink: #161823;
+    --muted: #5c6070;
+    --line: #e6e8ee;
+    --bg: #f4f5f8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 36px 18px 80px; }
+  a { color: #1f6fd0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+  .brand img { height: 54px; width: auto; display: block; mix-blend-mode: multiply; }
+  .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav a {
+    font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap;
+    padding: 6px 11px; border-radius: 999px; border: 1px solid transparent;
+  }
+  .nav a:hover { color: var(--ink); background: #fff; border-color: var(--line); }
+  .nav a.active { color: var(--ink); background: #fff; border-color: var(--line); font-weight: 600; }
+  .nav a.gh { border-color: var(--line); background: #fff; }
+  .nav a.gh:hover { border-color: #c9ccd6; }
+  .eyebrow {
+    display: inline-block; font-size: 12px; font-weight: 600; color: #b0236e;
+    background: #fdeaf3; border: 1px solid #f7c9de; border-radius: 999px; padding: 3px 10px;
+  }
+  h1 { font-size: 30px; line-height: 1.3; margin: 12px 0 10px; letter-spacing: .2px; }
+  .lead { font-size: 15px; color: #3d4152; line-height: 1.75; margin: 0 0 18px; }
+  .cta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    appearance: none; border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 10px; padding: 9px 16px; font: inherit; font-size: 14px; line-height: 1.2;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    transition: background .15s, border-color .15s, opacity .15s;
+  }
+  .btn:hover { background: #f6f7fa; }
+  .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+  .btn.primary:hover { background: #000; }
+  .btn.accent { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+  .btn.accent:hover { background: #e6204a; }
+  .btn.copy { padding: 5px 11px; font-size: 12.5px; border-radius: 8px; flex: none; }
+  .hint { font-size: 12.5px; color: #8a8e9c; line-height: 1.65; margin: 12px 0 0; }
+  h2 { font-size: 19px; margin: 36px 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .feature {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 13px 14px; box-shadow: 0 6px 18px rgba(22, 24, 35, .04);
+  }
+  .feature h3 { margin: 0 0 5px; font-size: 15px; }
+  .feature p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 16px 14px; box-shadow: 0 10px 30px rgba(22, 24, 35, .04);
+  }
+  .step h3 { margin: 0 0 6px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .step-no {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff;
+    font-size: 12.5px; font-weight: 700; flex: none;
+  }
+  .step > p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+  .note { font-size: 12.5px; color: #8a8e9c; line-height: 1.65; margin: 10px 0 0; }
+  .example {
+    border: 1px solid var(--line); border-radius: 12px; background: #fafbfc;
+    padding: 10px 12px; margin-top: 8px;
+  }
+  .ex-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .ex-head strong { font-size: 13.5px; }
+  .ex-body { margin: 0; font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; color: #2c2f3d; }
+  code { background: #eef0f4; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; box-shadow: 0 10px 30px rgba(22, 24, 35, .05);
+  }
+  .table-card { padding: 0; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.6; }
+  th { background: #f8f9fb; font-size: 13px; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { white-space: nowrap; color: #2c2f3d; }
+  .bullets { margin: 0; padding-left: 20px; font-size: 13.5px; color: #3d4152; line-height: 1.8; }
+  .bullets li { margin-bottom: 6px; }
+  .final { margin-top: 36px; }
+  .final h2 { margin: 0 0 8px; }
+  .final p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+  footer { margin-top: 26px; color: #9a9dab; font-size: 12px; line-height: 1.7; }
+  footer a { color: #9a9dab; }
+  @media (max-width: 560px) {
+    .brand img { height: 42px; }
+    .top { flex-wrap: wrap; }
+    .nav { justify-content: flex-start; }
+    h1 { font-size: 25px; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand"><img src="assets/dy-note-logo.webp" alt="DyNote"></div>
+    <nav class="nav">
+      <a href="index.html">视频下载</a>
+      <a class="active" href="skill.html">Skill 指南</a>
+      <a class="gh" href="https://github.com/Rimagination/dy-note" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">Agent Skill · 本机运行</span>
+    <h1>把抖音视频变成<br>可追溯的学习笔记</h1>
+    <p class="lead">DyNote 是一个安装到你本机 Agent（如 Codex）里的 Skill：给它一条抖音分享链接，它先保存字幕、转写、评论和元数据，再按你的问题生成带证据等级的学习笔记、评论洞察或研究简报。</p>
+    <div class="cta">
+      <button class="btn primary copy" type="button" data-copy-id="install-text">复制安装指令</button>
+      <a class="btn" href="https://github.com/Rimagination/dy-note" target="_blank" rel="noopener">查看 GitHub 仓库</a>
+      <a class="btn" href="index.html">下载无水印视频</a>
+    </div>
+    <p class="hint">不需要服务器或大模型 API：转写、写作和分析都在你自己的电脑上由 Agent 完成。本站只提供说明和一个抖音视频解析下载的小工具。</p>
+  </section>
+
+  <h2>它能干什么</h2>
+  <div class="grid">
+    <div class="feature">
+      <h3>学习笔记</h3>
+      <p>提取操作步骤、观点和论据，每一步尽量标注时间点；转写太少时会提醒你哪些内容需要看画面确认。</p>
+    </div>
+    <div class="feature">
+      <h3>评论洞察</h3>
+      <p>默认抓前 100 条主评论和楼中楼样本，梳理用户需求、反对意见、争议点和可复用选题；需要时再全量抓取。</p>
+    </div>
+    <div class="feature">
+      <h3>账号分析</h3>
+      <p>分析一个账号的内容定位、栏目结构、发布节奏和选题模式。</p>
+    </div>
+    <div class="feature">
+      <h3>话题研究</h3>
+      <p>围绕一个关键词或赛道先低成本采样，再挑值得深挖的视频写成研究简报。</p>
+    </div>
+    <div class="feature">
+      <h3>拆脚本与镜头</h3>
+      <p>拆开头钩子、叙事节奏、转场和结尾 CTA；文案以字幕或本地转写为准，画面作补充。</p>
+    </div>
+    <div class="feature">
+      <h3>事实核查与归档</h3>
+      <p>区分视频原话、AI 概述和外部来源，把结果沉淀成可检索的知识库材料。</p>
+    </div>
+  </div>
+
+  <h2>怎么用</h2>
+  <div class="steps">
+    <div class="step">
+      <h3><span class="step-no">1</span>安装 Skill</h3>
+      <p>把下面这句话直接发给你的 Agent（Codex 等支持 Skill 的 Agent）：</p>
+      <div class="example">
+        <div class="ex-head"><strong>安装指令</strong><button class="btn copy" type="button">复制</button></div>
+        <p class="ex-body" id="install-text">请帮我安装这个 skill：
+https://github.com/Rimagination/dy-note</p>
+      </div>
+      <p class="note">基础整理需要 Python 3.10+。本地语音转写需要 ffmpeg 和 Qwen3-ASR（中文优先）或 Whisper（外语），第一次让 Agent 做一次环境检查就会准备好，已安装过会直接复用。</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="step-no">2</span>把分享文案和需求发给 Agent</h3>
+      <p>在抖音点「分享 → 复制链接」，把完整分享文案和你想要的结果一起发给 Agent。下面挑一个照着改就行：</p>
+
+      <div class="example">
+        <div class="ex-head"><strong>学习笔记</strong><button class="btn copy" type="button">复制</button></div>
+        <p class="ex-body">请用 DyNote 把这条抖音视频整理成学习笔记，先用字幕或本地转写。保留来源和证据等级。
+如果转写太少，请标出哪些步骤需要看画面才能确认。
+&lt;粘贴抖音分享文案&gt;</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><strong>评论洞察</strong><button class="btn copy" type="button">复制</button></div>
+        <p class="ex-body">请用 DyNote 分析这条抖音视频和评论区，先抓前100条主评论和楼中楼样本，再看用户需求、反对意见和可复用选题。
+&lt;粘贴抖音分享文案&gt;</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><strong>账号分析</strong><button class="btn copy" type="button">复制</button></div>
+        <p class="ex-body">请用 DyNote 分析这个抖音账号的内容定位、栏目结构和选题模式。
+&lt;粘贴账号主页分享文案&gt;</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><strong>话题研究</strong><button class="btn copy" type="button">复制</button></div>
+        <p class="ex-body">请用 DyNote 围绕“野外烹饪”这个话题做样本分析，先低成本筛选，再挑值得深挖的视频。</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><strong>拆脚本</strong><button class="btn copy" type="button">复制</button></div>
+        <p class="ex-body">请用 DyNote 拆解这条抖音视频的脚本、开头钩子和镜头节奏，文案以字幕或本地转写为准。
+&lt;粘贴抖音分享文案&gt;</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><strong>存进知识库</strong><button class="btn copy" type="button">复制</button></div>
+        <p class="ex-body">请用 DyNote 整理这条抖音视频，并帮我存放在“D:\知识库\短视频分析”里。
+&lt;粘贴抖音分享文案&gt;</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="step-no">3</span>拿走笔记和可复用的材料包</h3>
+      <p>主笔记是给人读的学习视图；<code>assets/</code> 是给复核、追问和二次分析用的原始材料。换个问题再问它时，会先复用已有材料，不重复下载、转写或抓评论。</p>
+      <div class="card table-card">
+        <table>
+          <thead><tr><th>文件</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><code>learning_note.md</code></td><td>最终学习笔记 / 总结 / 研究简报</td></tr>
+            <tr><td><code>transcript.cleaned.md</code></td><td>适合阅读的视频文本材料</td></tr>
+            <tr><td><code>segments.json</code></td><td>带时间点的结构化片段，方便查证</td></tr>
+            <tr><td><code>assets/</code></td><td>字幕、转写、AI 快读、评论样本或完整评论的资产包</td></tr>
+            <tr><td><code>metadata.json</code></td><td>来源、作者、时长和输出清单</td></tr>
+            <tr><td><code>note_budget.json</code></td><td>建议的笔记长度、写作粒度和画面依赖提示</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h2>默认路线：先证据，后笔记</h2>
+  <div class="card table-card">
+    <table>
+      <thead><tr><th>你想要</th><th>DyNote 默认怎么做</th></tr></thead>
+      <tbody>
+        <tr><td>先知道视频讲什么</td><td>可用已登录抖音网页版“问AI”快读，但会标注为草稿 / 快读</td></tr>
+        <tr><td>做学习笔记、要引用</td><td>先建材料包，以字幕或本地语音转写为事实主干，再写笔记</td></tr>
+        <tr><td>拆镜头、画面文字、商品</td><td>先用转写固定文案，再补关键帧、问AI、OCR 或人工检查</td></tr>
+        <tr><td>看用户反馈</td><td>先抓前 100 条主评论和楼中楼样本，需要复核时再全量抓取</td></tr>
+        <tr><td>账号 / 话题研究</td><td>先采样筛选，再深挖关键视频，输出样本表和模式总结</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>环境与隐私</h2>
+  <ul class="bullets">
+    <li>基础整理：Python 3.10+ 和已安装的 Skill；整理已有文本不依赖 GPU。</li>
+    <li>中文转写：ffmpeg + 共享的 Qwen3-ASR 环境（约 0.6B 小模型，首次自动准备）；外语视频用 Whisper / faster-whisper。与 <a href="https://github.com/Rimagination/bili-note" target="_blank" rel="noopener">Bili Note</a> 共享同一套缓存，不重复安装。</li>
+    <li>画面补证和备用快读：使用你本机已登录的 Chrome（抖音网页版「问AI」、豆包），不导出或保存 Cookie、token、签名参数。</li>
+    <li>模型、视频、笔记都在你自己的电脑上：本站不上传、不保存你的视频和笔记。</li>
+    <li>已有产物默认复用，只有换链接、换目标、缺文件或你要求时才重跑。</li>
+  </ul>
+
+  <section class="card final">
+    <h2>准备好试一下了吗？</h2>
+    <p>把安装指令发给你的 Agent，然后丢给它一条抖音分享链接。</p>
+    <div class="cta">
+      <button class="btn accent copy" type="button" data-copy-id="install-text">复制安装指令</button>
+      <a class="btn" href="https://github.com/Rimagination/dy-note" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a class="btn" href="https://github.com/Rimagination/dy-note/blob/main/SKILL.md" target="_blank" rel="noopener">完整说明 SKILL.md</a>
+    </div>
+  </section>
+
+  <footer>DyNote · MIT License · <a href="https://github.com/Rimagination/dy-note" target="_blank" rel="noopener">GitHub</a> · 同系列：<a href="https://github.com/Rimagination/bili-note" target="_blank" rel="noopener">Bili Note</a></footer>
+</main>
+
+<script>
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // fall through to legacy copy
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+  document.querySelectorAll('button.copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-copy-id');
+      const src = id ? document.getElementById(id) : btn.closest('.example').querySelector('.ex-body');
+      const text = src ? src.innerText.trim() : '';
+      const ok = await copyText(text);
+      const old = btn.textContent;
+      btn.textContent = ok ? '已复制 ✓' : '复制失败，请手动复制';
+      clearTimeout(btn._timer);
+      btn._timer = setTimeout(() => { btn.textContent = old; }, 1600);
+    });
+  });
+</script>
+</body>
+</html>
