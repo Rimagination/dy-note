@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DyNote · 抖音无水印下载</title>
+<meta name="description" content="粘贴抖音分享文案或链接，解析并下载无水印视频。DyNote 配套小工具。">
+<style>
+  :root {
+    --red: #fe2c55;
+    --ink: #161823;
+    --muted: #5c6070;
+    --line: #e6e8ee;
+    --bg: #f4f5f8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 36px 18px 80px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+  .brand img { height: 54px; width: auto; display: block; mix-blend-mode: multiply; }
+  .gh {
+    font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap;
+    border: 1px solid var(--line); background: #fff; padding: 6px 11px; border-radius: 999px;
+  }
+  .gh:hover { color: var(--ink); border-color: #c9ccd6; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: .2px; }
+  .sub { color: var(--muted); margin: 0 0 10px; font-size: 14px; }
+  .svc { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+  .svc .dot { width: 8px; height: 8px; border-radius: 50%; background: #c3c7d2; flex: none; }
+  .svc[data-state="online"] .dot { background: #1ea86a; }
+  .svc[data-state="offline"] .dot { background: #e0a100; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 10px 30px rgba(22, 24, 35, .05);
+  }
+  .card:focus-within { border-color: #c9ccd6; box-shadow: 0 10px 30px rgba(22, 24, 35, .08); }
+  textarea {
+    width: 100%; border: 0; outline: 0; resize: vertical;
+    min-height: 86px; font: inherit; font-size: 15px; line-height: 1.6; color: var(--ink);
+    background: transparent;
+  }
+  textarea::placeholder { color: #a0a4b2; }
+  .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .btn {
+    appearance: none; border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 10px; padding: 9px 16px; font: inherit; font-size: 14px; line-height: 1.2;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    transition: background .15s, border-color .15s, opacity .15s;
+  }
+  .btn:hover { background: #f6f7fa; }
+  .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+  .btn.primary:hover { background: #000; }
+  .btn.accent { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+  .btn.accent:hover { background: #e6204a; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .error {
+    color: #b32745; background: #fdeef1; border: 1px solid #f7c6d0;
+    padding: 10px 13px; border-radius: 10px; margin: 14px 0 0; font-size: 14px; line-height: 1.5;
+  }
+  .notice {
+    color: #6d5200; background: #fff8e6; border: 1px solid #f0d68a;
+    padding: 10px 13px; border-radius: 10px; margin: 14px 0 0; font-size: 13.5px; line-height: 1.65;
+  }
+  .notice a { color: #8a5a00; font-weight: 600; }
+  .notice code { background: rgba(0, 0, 0, .06); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  #result { margin-top: 18px; }
+  .result-card { display: flex; flex-direction: column; gap: 12px; }
+  .author { color: var(--muted); font-size: 14px; }
+  .title { font-size: 16px; line-height: 1.5; margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 12px; color: var(--muted); background: #f1f2f6;
+    border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+  }
+  .player video {
+    width: 100%; max-height: 70vh; border-radius: 12px; background: #000; display: block;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gallery {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
+  }
+  .gallery figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .gallery img {
+    width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px;
+    background: #eceef3; display: block; border: 1px solid var(--line);
+  }
+  .gallery .btn { justify-content: center; padding: 7px 10px; font-size: 13px; }
+  .section-label { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  footer { margin-top: 26px; color: #9a9dab; font-size: 12px; line-height: 1.7; }
+  footer a { color: #9a9dab; }
+  @media (max-width: 480px) {
+    .brand img { height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand"><img src="assets/dy-note-logo-douyin.webp" alt="DyNote"></div>
+    <a class="gh" href="https://github.com/Rimagination/dy-note" target="_blank" rel="noopener">GitHub ↗</a>
+  </header>
+
+  <h1>抖音无水印下载</h1>
+  <p class="sub">DyNote 配套小工具 · 粘贴分享文案或链接 → 解析 → 下载无水印视频</p>
+  <p class="svc" id="svc" data-state="checking"><span class="dot"></span><span id="svc-text">正在检测本地解析服务…</span></p>
+
+  <section id="notice" class="notice" hidden>
+    <strong>没连上本地解析服务。</strong>
+    解析和下载需要本机后台服务：Windows 上解压后双击 <code>start.bat</code> 即可启动。
+    首次使用可<a href="dy-note-dl-windows.zip" download>下载本地助手（Windows）</a>；
+    如果本页是从 GitHub Pages 打开的，浏览器询问“允许访问本地网络”时请点允许，
+    也可以启动后直接打开 <a href="http://localhost:8787">http://localhost:8787</a>。
+  </section>
+
+  <section class="card" style="margin-top: 14px">
+    <textarea id="input" rows="3" placeholder="例如：8.76 DuS:/ 复制打开抖音，看看【xxx的作品】… https://v.douyin.com/xxxx/"></textarea>
+    <div class="row">
+      <button id="go" class="btn primary" type="button">解析</button>
+      <button id="paste" class="btn" type="button">粘贴</button>
+      <button id="clear" class="btn" type="button">清空</button>
+    </div>
+  </section>
+
+  <p id="error" class="error" hidden></p>
+  <section id="result" hidden></section>
+
+  <footer><a href="https://github.com/Rimagination/dy-note" target="_blank" rel="noopener">DyNote</a> 配套小工具 · 仅限个人学习与备份使用，请尊重原作者版权。解析出的下载链接有时效，生成后请尽快下载。</footer>
+</main>
+
+<script>
+  const $ = (sel) => document.querySelector(sel);
+  const input = $('#input');
+  const goBtn = $('#go');
+  const errorEl = $('#error');
+  const resultEl = $('#result');
+  const svcEl = $('#svc');
+  const svcText = $('#svc-text');
+  const noticeEl = $('#notice');
+
+  // 本地页面（http://localhost:8787）同源直连；GitHub Pages / file:// 等其他来源连本机后台服务
+  const LOCAL_SERVER = 'http://127.0.0.1:8787';
+  const isLocalPage = (location.protocol === 'http:' || location.protocol === 'https:')
+    && location.port === '8787'
+    && (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+  const API_BASE = isLocalPage ? '' : LOCAL_SERVER;
+  const apiUrl = (p) => API_BASE + p;
+
+  function setServiceState(state) {
+    svcEl.dataset.state = state;
+    svcText.textContent = state === 'online' ? '本地解析服务已连接'
+      : state === 'offline' ? '本地解析服务未连接'
+      : '正在检测本地解析服务…';
+    noticeEl.hidden = state !== 'offline';
+  }
+  async function pingService() {
+    setServiceState('checking');
+    try {
+      const resp = await fetch(apiUrl('/api/ping'), { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+      const json = await resp.json();
+      if (json && json.ok) {
+        setServiceState('online');
+        return;
+      }
+    } catch {
+      // fall through
+    }
+    setServiceState('offline');
+  }
+
+  function showError(msg) {
+    errorEl.textContent = msg;
+    errorEl.hidden = false;
+  }
+  function clearError() {
+    errorEl.hidden = true;
+    errorEl.textContent = '';
+  }
+  function setLoading(loading) {
+    goBtn.disabled = loading;
+    goBtn.textContent = '';
+    if (loading) {
+      const sp = document.createElement('span');
+      sp.className = 'spinner';
+      goBtn.appendChild(sp);
+      goBtn.appendChild(document.createTextNode('解析中…'));
+    } else {
+      goBtn.textContent = '解析';
+    }
+  }
+  function el(tag, props = {}, children = []) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === 'text') node.textContent = v;
+      else if (k === 'class') node.className = v;
+      else if (v !== undefined && v !== null) node.setAttribute(k, v);
+    }
+    for (const child of children) if (child) node.appendChild(child);
+    return node;
+  }
+  function downloadLink(href, label, cls) {
+    return el('a', { class: 'btn ' + cls, href, download: '' }, [document.createTextNode(label)]);
+  }
+  function formatDuration(ms) {
+    const s = ms / 1000;
+    if (s < 60) return s.toFixed(1).replace(/\.0$/, '') + ' 秒';
+    const m = Math.floor(s / 60);
+    const r = Math.round(s % 60);
+    return `${m} 分 ${r} 秒`;
+  }
+
+  function render(data) {
+    resultEl.textContent = '';
+    const card = el('div', { class: 'card result-card' });
+    if (data.author) card.appendChild(el('div', { class: 'author', text: '@' + data.author }));
+    card.appendChild(el('p', { class: 'title', text: data.title }));
+
+    const meta = el('div', { class: 'meta' });
+    if (data.duration_ms) meta.appendChild(el('span', { class: 'chip', text: '时长 ' + formatDuration(data.duration_ms) }));
+    if (data.width && data.height) meta.appendChild(el('span', { class: 'chip', text: `${data.width}×${data.height}` }));
+    meta.appendChild(el('span', { class: 'chip', text: 'ID ' + data.aweme_id }));
+    card.appendChild(meta);
+
+    const videos = data.media.filter((m) => m.kind === 'video');
+    const images = data.media.filter((m) => m.kind === 'image');
+
+    for (const v of videos) {
+      const player = el('div', { class: 'player' });
+      const video = el('video', { controls: '', playsinline: '', preload: 'metadata', src: apiUrl(v.url) });
+      if (data.cover) video.setAttribute('poster', apiUrl(data.cover));
+      player.appendChild(video);
+      card.appendChild(player);
+
+      const actions = el('div', { class: 'actions' });
+      actions.appendChild(downloadLink(apiUrl(v.url), '下载无水印视频', 'accent'));
+      if (data.cover) actions.appendChild(downloadLink(apiUrl(data.cover), '下载封面', ''));
+      card.appendChild(actions);
+    }
+
+    if (images.length) {
+      card.appendChild(el('div', { class: 'section-label', text: `图集（${images.length} 张）` }));
+      const grid = el('div', { class: 'gallery' });
+      images.forEach((img, i) => {
+        const fig = el('figure', {}, [
+          el('img', { src: apiUrl(img.url), loading: 'lazy', alt: `第 ${i + 1} 张` }),
+          downloadLink(apiUrl(img.url), `下载第 ${i + 1} 张`, ''),
+        ]);
+        grid.appendChild(fig);
+      });
+      card.appendChild(grid);
+    }
+
+    resultEl.appendChild(card);
+    resultEl.hidden = false;
+  }
+
+  async function parse() {
+    const text = input.value.trim();
+    if (!text) {
+      resultEl.hidden = true;
+      showError('先把分享文案或链接粘进来');
+      input.focus();
+      return;
+    }
+    clearError();
+    resultEl.hidden = true;
+    resultEl.textContent = '';
+    setLoading(true);
+    try {
+      const resp = await fetch(apiUrl('/api/parse'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text }),
+      });
+      const json = await resp.json().catch(() => ({ ok: false, error: '服务器返回了无法解析的内容' }));
+      if (!json.ok) {
+        showError(json.error || '解析失败，请稍后重试');
+        return;
+      }
+      setServiceState('online');
+      render(json.data);
+    } catch {
+      setServiceState('offline');
+      showError('连不上本地解析服务：请按上方提示先启动本地服务后再试');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  goBtn.addEventListener('click', parse);
+  input.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') parse();
+  });
+  $('#clear').addEventListener('click', () => {
+    input.value = '';
+    clearError();
+    resultEl.hidden = true;
+    resultEl.textContent = '';
+    input.focus();
+  });
+  $('#paste').addEventListener('click', async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) {
+        input.value = text;
+        clearError();
+      }
+    } catch {
+      showError('浏览器不允许读取剪贴板，请手动在输入框里 Ctrl+V');
+      input.focus();
+    }
+  });
+
+  pingService();
+</script>
+</body>
+</html>

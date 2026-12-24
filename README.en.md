@@ -16,7 +16,7 @@
 
 **Turn Douyin videos into Markdown study notes.** DyNote saves available subtitles, speech transcripts, comments and metadata. Reuse this archive to answer new questions without transcribing the video again.
 
-[Quick start](#quick-start) · [Choose a workflow](#choose-a-workflow) · [Outputs](#outputs) · [Skill instructions](SKILL.md)
+[Quick start](#quick-start) · [Choose a workflow](#choose-a-workflow) · [Outputs](#outputs) · [Skill instructions](SKILL.md) · [Web video downloader](https://rimagination.github.io/dy-note/)
 
 </div>
 
